@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>Carrito de Compras - Rico & Facil</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --primary-color: #d35400;
+      --secondary-color: #2c3e50;
+      --bg-color: #fdfbf7;
+      --card-bg: #ffffff;
+      --accent: #e67e22;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      font-family: 'Roboto', sans-serif;
+      color: var(--secondary-color);
+      padding-bottom: 80px;
+    }
+
+    h1, h2, h3, h4, h5, h6 { font-weight: 700; }
+
+    .main-container { max-width: 1100px; margin-top: 50px; }
+
+    .page-header {
+      margin-bottom: 40px;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 15px;
+    }
+    
+    .page-header h2 { color: var(--secondary-color); font-size: 2rem; }
+
+    /* --- CAMBIOS CLAVE EN LAS TARJETAS --- */
+    .product-card {
+      background-color: var(--card-bg);
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden; /* Importante para que la imagen respete los bordes redondeados */
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    /* NUEVA CLASE PARA LAS IMÁGENES 
+       Esto es lo que logra que se vean claras y del mismo tamaño.
+    */
+    .product-card-img {
+      width: 100%;         /* Ocupa todo el ancho de la tarjeta */
+      height: 220px;       /* ALTURA FIJA: Todas las imágenes tendrán esta altura */
+      object-fit: cover;   /* MAGIA: Recorta la imagen para llenar el espacio sin deformarla */
+      object-position: center; /* Centra la imagen al recortar */
+      border-bottom: 3px solid var(--primary-color); /* Un toque estético extra */
+    }
+
+    .card-body-custom {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-tag {
+      color: var(--primary-color);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    /* --- Resto de estilos (Resumen, Botones, etc.) --- */
+    .summary-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 20px;
+    }
+
+    .summary-row {
+      display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 1.1rem;
+    }
+
+    .summary-total {
+      border-top: 2px dashed #eee; padding-top: 20px; margin-top: 10px;
+      font-size: 1.5rem; font-weight: 700; color: var(--secondary-color);
+      display: flex; justify-content: space-between;
+    }
+
+    .btn-checkout {
+      background: linear-gradient(45deg, var(--primary-color), var(--accent));
+      border: none; color: white; font-weight: 500; padding: 12px;
+      border-radius: 50px; width: 100%; text-transform: uppercase;
+      letter-spacing: 1px; font-size: 0.9rem; box-shadow: 0 4px 15px rgba(211, 84, 0, 0.4);
+      transition: all 0.3s;
+    }
+
+    .btn-checkout:hover {
+      background: linear-gradient(45deg, #a04000, #d35400); transform: scale(1.02);
+      box-shadow: 0 6px 20px rgba(211, 84, 0, 0.6); color: white;
+    }
+
+    .suggestions-box { background-color: white; border-radius: 15px; padding: 25px; border: 1px solid #eee; }
+    .suggestion-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+    .suggestion-item:last-child { border-bottom: none; }
+    .btn-add-small {
+      border: 1px solid var(--primary-color); color: var(--primary-color);
+      background: transparent; border-radius: 20px; padding: 5px 15px;
+      font-size: 0.8rem; font-weight: 600; transition: all 0.2s;
+    }
+    .btn-add-small:hover { background-color: var(--primary-color); color: white; }
+
+  </style>
+</head>
+<body>
+
+  <div class="container main-container">
+    
+    <div class="d-flex justify-content-between align-items-center page-header">
+      <div>
+        <h2 class="mb-0">Tu Carrito</h2>
+        <small class="text-muted">Tienes productos seleccionados listos para pago</small>
+      </div>
+      <div class="position-relative">
+        <i class="bi bi-bag-check-fill" style="font-size: 2.5rem; color: var(--primary-color);"></i>
+      </div>
+    </div>
+
+    <div class="row g-4"> 
+      
+      <div class="col-lg-8">
+        <div class="row g-4">
+          
+          <div class="col-md-6">
+            <div class="product-card">
+              <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=600&auto=format&fit=crop" 
+                   class="product-card-img" 
+                   alt="Pan de Molde Sin Gluten">
+              
+              <div class="card-body-custom">
+                <h5 class="fw-bold">Pan de Molde Sin Gluten</h5>
+                <p class="text-muted small">Panadería artesanal, fresco del día.</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="badge bg-light text-dark border">Cant: 1</span>
+                  <span class="price-tag">$3.500</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="product-card">
+               <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=600&auto=format&fit=crop" 
+                   class="product-card-img" 
+                   alt="Galletas de Almendras">
+
+              <div class="card-body-custom">
+                <h5 class="fw-bold">Galletas de Almendras</h5>
+                <p class="text-muted small">Crujientes, paquete de 12 unidades.</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="badge bg-light text-dark border">Cant: 2</span>
+                  <span class="price-tag">$4.000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div> <div class="mt-5">
+           <h5 class="fw-bold mb-3"><i class="bi bi-stars text-warning me-2"></i>Completa tu pedido</h5>
+           <div class="suggestions-box">
+              <div class="suggestion-item"><span><i class="bi bi-dot"></i> Harina de trigo</span><button class="btn btn-add-small" onclick="agregarProducto('Harina')">Agregar +$800</button></div>
+              <div class="suggestion-item"><span><i class="bi bi-dot"></i> Galletas de Arroz</span><button class="btn btn-add-small" onclick="agregarProducto('GalletasArroz')">Agregar +$800</button></div>
+              <div class="suggestion-item"><span><i class="bi bi-dot"></i> Sémola</span><button class="btn btn-add-small" onclick="agregarProducto('Semola')">Agregar +$800</button></div>
+              <div class="suggestion-item"><span><i class="bi bi-dot"></i> Quinoa</span><button class="btn btn-add-small" onclick="agregarProducto('Quinoa')">Agregar +$800</button></div>
+           </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="summary-card">
+          <h4 class="mb-4">Resumen del Pedido</h4>
+          <div class="summary-row text-muted"><span>Subtotal</span><span>$7.500</span></div>
+          <div class="summary-row text-muted"><span>Envío</span><span class="text-success">Gratis</span></div>
+          <div class="summary-total"><span>TOTAL</span><span>$<span id="totalMonto">7.500</span> CLP</span></div>
+          <div class="mt-4">
+            <button class="btn btn-checkout" onclick="procederAlPago()">Ir a Pagar <i class="bi bi-arrow-right-short"></i></button>
+            <div class="text-center mt-3"><small class="text-muted"><i class="bi bi-shield-lock"></i> Pago 100% Seguro</small></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function agregarProducto(producto) {
+      alert(`🛒 ${producto} agregado al carrito con éxito.`);
+      const totalElement = document.getElementById('totalMonto');
+      let currentTotal = parseFloat(totalElement.textContent.replace(/\./g, '')); 
+      let nuevoTotal = currentTotal + 800; 
+      totalElement.style.color = '#e67e22';
+      setTimeout(() => { totalElement.style.color = '#2c3e50'; }, 300);
+      totalElement.textContent = nuevoTotal.toLocaleString('es-CL');
+    }
+
+    function procederAlPago() {
+      const btn = document.querySelector('.btn-checkout');
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Procesando...';
+      setTimeout(() => { alert("✅ Redirigiendo a la pasarela de pago..."); window.location.reload(); }, 1500);
+    }
+    document.getElementById('totalMonto').textContent = '7.500';
+  </script>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra - Libre & Rico</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES DE COLOR (Misma paleta que el resto del sitio) --- */
+        :root {
+            /* Modo Claro */
+            --bg-light: #fffcf5; 
+            --text-light: #2c3e50;
+            --nav-bg-light: #FFEDC5; 
+            --primary-color: #d35400; 
+            --card-bg-light: #ffffff;
+            
+            /* Modo Oscuro */
+            --bg-dark: #121212;
+            --text-dark: #ecf0f1;
+            --nav-bg-dark: #1f1f1f; 
+            --card-bg-dark: #2c2c2c;
+            --accent-dark: #f1c40f; 
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        body { 
+            background-color: var(--bg-light); 
+            color: var(--text-light); 
+            transition: background-color 0.4s ease, color 0.4s ease; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--nav-bg-light);
+            transition: background-color 0.4s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .navbar a, .navbar-brand {
+            color: var(--text-light) !important;
+            font-weight: bold;
+            transition: color 0.4s ease;
+        }
+
+        /* Tarjetas de Checkout */
+        .checkout-card {
+            background-color: var(--card-bg-light);
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+            border: none;
+            padding: 30px;
+            margin-bottom: 20px;
+            transition: background-color 0.4s, color 0.4s, box-shadow 0.4s;
+        }
+
+        /* Tabs (Pestañas) Personalizadas */
+        .nav-pills .nav-link {
+            color: var(--text-light);
+            background-color: rgba(0,0,0,0.05);
+            margin: 0 5px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        .nav-pills .nav-link.active {
+            background-color: var(--primary-color) !important;
+            color: white !important;
+        }
+
+        /* Inputs de Formulario */
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(211, 84, 0, 0.25);
+        }
+
+        /* Botones */
+        .btn-custom {
+            background-color: var(--primary-color); color: white; border: none;
+            padding: 12px; border-radius: 50px; font-weight: bold;
+            transition: all 0.3s;
+        }
+        .btn-custom:hover { background-color: #a04000; color: white; transform: scale(1.02); }
+
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        .btn-outline-primary:hover, .btn-outline-primary.active {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        /* --- MODO OSCURO --- */
+        body.dark-mode { background-color: var(--bg-dark); color: var(--text-dark); }
+        body.dark-mode .navbar { background-color: var(--nav-bg-dark); }
+        body.dark-mode .navbar a { color: var(--text-dark) !important; }
+        
+        body.dark-mode .checkout-card { background-color: var(--card-bg-dark); color: var(--text-dark); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+        
+        body.dark-mode .form-control, body.dark-mode .form-select {
+            background-color: #3d3d3d;
+            border-color: #555;
+            color: white;
+        }
+        body.dark-mode .nav-pills .nav-link { color: #ccc; background-color: #3d3d3d; }
+        body.dark-mode .nav-pills .nav-link.active { color: white; }
+        body.dark-mode .text-muted { color: #aaa !important; }
+        body.dark-mode .product-item { border-bottom: 1px solid #444; }
+
+        /* Utilitarios */
+        .toggle-dark { border:none; background: transparent; font-size: 1.5rem; cursor: pointer; }
+        .product-item { border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 15px; }
+        .product-item:last-child { border-bottom: none; }
+    </style>
+</head>
+<body>
+<div id="top"></div>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="catalogo.html">
+            <i class="fas fa-arrow-left me-2"></i> Volver al Catálogo
+        </a>
+
+        <div class="d-flex align-items-center ms-auto">
+            <button class="btn toggle-dark me-3" onclick="toggleTheme()" title="Cambiar Tema">🌓</button>
+            
+            <a class="navbar-brand d-flex align-items-center" href="Libre&Rico.html">
+                <span class="d-none d-md-block me-2 small">Libre & Rico</span>
+                <img src="Fotos Pag/Logo for a gluten-fr.png" alt="Logo" width="60" height="60" class="d-inline-block">
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <h2 class="mb-4 text-center fw-bold" style="color: var(--primary-color);">Finalizar Compra</h2>
+    
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="checkout-card">
+                
+                <ul class="nav nav-pills nav-fill mb-4" id="checkoutTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="direccion-tab" data-bs-toggle="tab" data-bs-target="#direccion" type="button" role="tab">
+                            <i class="fas fa-map-marker-alt me-2"></i>1. Despacho
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pago-tab" data-bs-toggle="tab" data-bs-target="#pago" type="button" role="tab" disabled>
+                            <i class="fas fa-credit-card me-2"></i>2. Pago
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="direccion" role="tabpanel">
+                        <h5 class="mb-4 fw-bold">Datos de Envío</h5>
+                        <form id="direccionForm">
+                            <div class="mb-3">
+                                <label for="calle" class="form-label">Calle y Número</label>
+                                <input type="text" class="form-control" id="calle" placeholder="Ej: Av. Providencia 1234" required>
+                                <div class="form-text text-danger" id="address-warning">⚠️ Importante: Ingresa calle y numeración.</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="region" class="form-label">Región</label>
+                                    <select class="form-select" id="region" required>
+                                        <option value="">Seleccione Región</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="comuna" class="form-label">Comuna</label>
+                                    <select class="form-select" id="comuna" required>
+                                        <option value="">Seleccione Comuna</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <h6 class="mt-4 fw-bold"><i class="fas fa-clock text-warning me-2"></i>Horario de Entrega</h6>
+                            <div class="mb-3">
+                                <label for="fechaDespacho" class="form-label">Selecciona bloque horario</label>
+                                <select class="form-select" id="fechaDespacho" required>
+                                    <option value="">Selecciona una opción</option>
+                                    <option value="lunes">Lunes (10:00 - 18:00)</option>
+                                    <option value="martes">Martes (10:00 - 18:00)</option>
+                                    <option value="miercoles">Miércoles (10:00 - 18:00)</option>
+                                    <option value="jueves">Jueves (10:00 - 18:00)</option>
+                                    <option value="viernes">Viernes (10:00 - 18:00)</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-custom w-100 mt-4">Continuar al Pago <i class="fas fa-arrow-right"></i></button>
+                        </form>
+                    </div>
+
+                    <div class="tab-pane fade" id="pago" role="tabpanel">
+                        <h5 class="mb-4 fw-bold">Selecciona Medio de Pago</h5>
+                        
+                        <div class="d-flex mb-4 gap-2">
+                            <button class="btn btn-outline-primary w-50 py-3" onclick="selectPayment('transferencia')">
+                                <i class="fas fa-university fa-lg d-block mb-2"></i>Transferencia
+                            </button>
+                            <button class="btn btn-outline-primary w-50 py-3" onclick="selectPayment('online')">
+                                <i class="fas fa-credit-card fa-lg d-block mb-2"></i>WebPay / Tarjeta
+                            </button>
+                        </div>
+
+                        <div id="payment-details" class="alert alert-info d-none border-0" style="background-color: rgba(211, 84, 0, 0.1); color: var(--text-light);"></div>
+
+                        <button class="btn btn-custom w-100 mt-3 d-none" id="btnPagar" onclick="processPayment()">
+                            Pagar Ahora
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="checkout-card position-sticky" style="top: 100px;">
+                <h5 class="mb-3 fw-bold">Resumen del Pedido</h5>
+                
+                <div id="checkout-cart-summary" class="mb-3" style="max-height: 300px; overflow-y: auto;">
+                    </div>
+                
+                <div class="border-top pt-3">
+                    <div class="d-flex justify-content-between mb-2 text-muted">
+                        <span>Subtotal</span>
+                        <span id="checkout-subtotal">$0</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3 text-muted">
+                        <span>Envío</span>
+                        <span class="text-success fw-bold">Gratis</span>
+                    </div>
+                    <div class="d-flex justify-content-between fw-bold fs-4" style="color: var(--primary-color);">
+                        <span>TOTAL</span>
+                        <span id="checkout-total">$0</span>
+                    </div>
+                </div>
+                
+                <div class="mt-4 text-center">
+                    <small class="text-muted"><i class="fas fa-lock me-1"></i> Compra 100% Segura</small>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // --- LÓGICA DE MODO OSCURO ---
+    function toggleTheme() {
+        document.body.classList.toggle('dark-mode');
+    }
+
+    // --- DATOS GEOGRÁFICOS ---
+    const comunasChile = [
+        "Santiago", "Providencia", "Las Condes", "Ñuñoa", "La Florida", "Maipú", 
+        "Puente Alto", "La Reina", "Vitacura", "Lo Barnechea", "San Miguel", "La Cisterna",
+        "Viña del Mar", "Valparaíso", "Concepción", "La Serena", "Antofagasta", "Temuco"
+    ]; // Lista resumida para el ejemplo, puedes pegar la lista completa si gustas.
+
+    const regionesChile = [
+        "Región Metropolitana", "Región de Valparaíso", "Región del Biobío", 
+        "Región de la Araucanía", "Región de Coquimbo", "Región de Antofagasta"
+    ];
+
+    function populateSelects() {
+        const selectComuna = document.getElementById('comuna');
+        const selectRegion = document.getElementById('region');
+        
+        regionesChile.forEach(r => selectRegion.innerHTML += `<option>${r}</option>`);
+        comunasChile.sort().forEach(c => selectComuna.innerHTML += `<option>${c}</option>`);
+    }
+
+    // --- LÓGICA DE CARRITO Y TOTALES ---
+    let cart = JSON.parse(localStorage.getItem('shoppingCart')) || [];
+    let totalCalculated = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    let totalFormatted = `$${totalCalculated.toLocaleString('es-CL')}`;
+
+    function renderSummary() {
+        const summaryContainer = document.getElementById('checkout-cart-summary');
+        
+        if (cart.length === 0) {
+            summaryContainer.innerHTML = '<div class="text-center py-4 text-muted"><i class="fas fa-shopping-basket fa-3x mb-3"></i><br>Tu carrito está vacío.</div>';
+            document.getElementById('direccion-tab').disabled = true;
+            document.getElementById('checkout-total').textContent = "$0";
+            return;
+        }
+
+        summaryContainer.innerHTML = cart.map(item => `
+            <div class="product-item d-flex align-items-center">
+                <img src="${item.img}" style="width:50px; height:50px; object-fit:cover; border-radius:8px;" class="me-3" onerror="this.src='https://placehold.co/50'">
+                <div class="flex-grow-1">
+                    <div class="fw-bold small">${item.name}</div>
+                    <div class="text-muted small">${item.quantity} x $${item.price.toLocaleString('es-CL')}</div>
+                </div>
+                <div class="fw-bold small">$${(item.price * item.quantity).toLocaleString('es-CL')}</div>
+            </div>
+        `).join('');
+
+        document.getElementById('checkout-subtotal').textContent = totalFormatted;
+        document.getElementById('checkout-total').textContent = totalFormatted;
+    }
+
+    // --- VALIDACIÓN Y FLUJO ---
+    document.getElementById('direccionForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const calleInput = document.getElementById('calle').value.trim();
+        // Validación simple: debe tener texto y números
+        const calleValida = /^(.*?)\s+\d+/.test(calleInput);
+        
+        if (!calleValida) {
+            alert('❌ Por favor ingresa una dirección válida (Ej: Calle 123).');
+            return;
+        }
+
+        // Habilitar y mover a pestaña de pago
+        const pagoTabButton = document.getElementById('pago-tab');
+        pagoTabButton.disabled = false;
+        const pagoTab = new bootstrap.Tab(pagoTabButton);
+        pagoTab.show();
+    });
+
+    function selectPayment(method) {
+        const paymentDetails = document.getElementById('payment-details');
+        const btnPagar = document.getElementById('btnPagar');
+        let html = '';
+
+        if (method === 'transferencia') {
+            html = `
+                <h6 class="fw-bold">Datos para Transferencia:</h6>
+                <ul class="list-unstyled mb-0 small">
+                    <li><strong>Banco:</strong> Banco Estado</li>
+                    <li><strong>Tipo:</strong> Cuenta Vista/RUT</li>
+                    <li><strong>N°:</strong> 12.345.678-9</li>
+                    <li><strong>Rut:</strong> 76.543.210-K</li>
+                    <li><strong>Email:</strong> pagos@libre-rico.cl</li>
+                </ul>
+                <div class="mt-2 small text-muted">Envía el comprobante al correo indicado.</div>
+            `;
+        } else if (method === 'online') {
+            html = `
+                <div class="text-center">
+                    <i class="fas fa-spinner fa-spin fa-2x mb-2 text-primary"></i>
+                    <p class="mb-0 fw-bold">Redirigiendo a WebPay Plus...</p>
+                    <small>Plataforma de pago segura</small>
+                </div>
+            `;
+        }
+
+        paymentDetails.innerHTML = html;
+        paymentDetails.classList.remove('d-none');
+        
+        // Simular retraso si es online, o mostrar botón si es transferencia
+        if(method === 'online'){
+             btnPagar.classList.add('d-none');
+             setTimeout(() => {
+                 processPayment();
+             }, 2000);
+        } else {
+            btnPagar.classList.remove('d-none');
+            btnPagar.innerHTML = `Finalizar Pedido (${totalFormatted})`;
+        }
+    }
+
+    function processPayment() {
+        // Simulación de proceso
+        const btn = document.getElementById('btnPagar');
+        if(btn) btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Procesando...';
+        
+        setTimeout(() => {
+            alert(`🎉 ¡Pago Exitoso!\n\nSe ha procesado tu compra por ${totalFormatted}.\nTe enviaremos un correo con los detalles.`);
+            localStorage.removeItem('shoppingCart');
+            window.location.href = 'Libre&Rico.html';
+        }, 1500);
+    }
+
+    // Inicialización
+    document.addEventListener('DOMContentLoaded', () => {
+        populateSelects();
+        renderSummary();
+    });
+</script>
+
+</body>
+</html>

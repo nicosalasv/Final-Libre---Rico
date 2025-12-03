@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - Libre & Rico</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-light: #fffcf5; 
+            --text-light: #2c3e50;
+            --nav-bg-light: #FFEDC5; 
+            --primary-color: #d35400; 
+            --card-bg-light: #ffffff;
+            --bg-dark: #121212;
+            --text-dark: #ecf0f1;
+            --nav-bg-dark: #1f1f1f; 
+            --card-bg-dark: #2c2c2c;
+            --accent-dark: #f1c40f; 
+        }
+        body { 
+            background-color: var(--bg-light); 
+            color: var(--text-light); 
+            transition: background-color 0.4s ease, color 0.4s ease; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex; flex-direction: column; min-height: 100vh;
+        }
+        .navbar, footer { background-color: var(--nav-bg-light); transition: background 0.4s; }
+        .navbar a, footer a, footer p { color: var(--text-light); }
+        .config-card {
+            background-color: var(--card-bg-light);
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .config-header {
+            background-color: rgba(211, 84, 0, 0.1); 
+            color: var(--primary-color);
+            padding: 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .config-body { padding: 30px; }
+        .btn-custom {
+            background-color: var(--primary-color); color: white; border: none;
+            padding: 10px 20px; border-radius: 50px; font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-custom:hover { background-color: #a04000; color: white; transform: scale(1.02); }
+
+        .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 600;
+            border-bottom: 2px solid rgba(211, 84, 0, 0.1);
+            padding-bottom: 10px;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+
+        body.dark-mode { background-color: var(--bg-dark); color: var(--text-dark); }
+        body.dark-mode .navbar, body.dark-mode footer { background-color: var(--nav-bg-dark); }
+        body.dark-mode .navbar a, body.dark-mode footer a, body.dark-mode footer p { color: var(--text-dark); }
+        body.dark-mode .config-card { background-color: var(--card-bg-dark); border-color: #444; }
+        body.dark-mode .config-header { background-color: #333; border-color: #444; color: var(--accent-dark); }
+        body.dark-mode .section-title { border-bottom-color: #444; color: var(--accent-dark); }
+        body.dark-mode .text-muted { color: #aaa !important; }
+      
+        body.dark-mode .form-check-input {
+            background-color: #444; border-color: #555;
+        }
+        body.dark-mode .form-check-input:checked {
+            background-color: var(--primary-color); border-color: var(--primary-color);
+        }
+        .toggle-dark { border: none; background: transparent; font-size: 1.5rem; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="Libre&Rico.html">
+            <i class="fas fa-arrow-left me-2 small"></i> Volver al Inicio
+        </a>
+
+        <div class="d-flex align-items-center ms-auto">
+            <button class="btn toggle-dark me-3" onclick="toggleTheme()" title="Cambiar Tema">🌓</button>
+            <a class="navbar-brand" href="Libre&Rico.html">
+                <img src="Fotos Pag/Logo for a gluten-fr.png" alt="Logo" width="50" height="50">
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5 flex-grow-1" style="max-width: 800px;">
+    
+    <div class="config-card">
+        <div class="config-header">
+            <h1 class="h4 mb-0 fw-bold"><i class="fas fa-bell me-2"></i> Configuración de Notificaciones</h1>
+        </div>
+        
+        <div class="config-body">
+            <p class="text-muted mb-4">Personaliza cómo y cuándo quieres que te contactemos.</p>
+            
+            <form id="notificationForm">
+                
+                <h2 class="h5 section-title"><i class="fas fa-box-open me-2"></i>Mis Pedidos</h2>
+                <div class="mb-3 form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="pedidosStatus" checked>
+                    <label class="form-check-label" for="pedidosStatus">
+                        <strong>Actualizaciones de estado:</strong> Recibir avisos cuando mi pedido cambie (Ej: "En camino").
+                    </label>
+                </div>
+
+                <h2 class="h5 section-title"><i class="fas fa-tags me-2"></i>Promociones</h2>
+                <div class="mb-3 form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="promoGeneral" checked>
+                    <label class="form-check-label" for="promoGeneral">
+                        <strong>Promociones generales:</strong> Nuevas ofertas y descuentos de la tienda.
+                    </label>
+                </div>
+                <div class="mb-3 form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="promoPanaderia" checked>
+                    <label class="form-check-label" for="promoPanaderia">
+                        <strong>Club Panadería:</strong> Avisarme cuando haya pan fresco o descuentos en harinas.
+                    </label>
+                </div>
+
+                <h2 class="h5 section-title"><i class="fas fa-envelope-open-text me-2"></i>Canal de Contacto</h2>
+                <div class="mb-4">
+                    <label class="form-label d-block text-muted small mb-2">Enviar notificaciones por:</label>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" id="canalEmail" value="email" checked>
+                        <label class="form-check-label" for="canalEmail"> Email </label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" id="canalApp" value="app" checked>
+                        <label class="form-check-label" for="canalApp"> Notificación App </label>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning mt-5 border-0" style="background-color: rgba(255, 193, 7, 0.15); color: #856404;" role="alert">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="desactivarTodo">
+                        <label class="form-check-label fw-bold" for="desactivarTodo">
+                            Desactivar todas las notificaciones
+                        </label>
+                        <div class="small mt-1">No recibirás correos ni alertas, salvo confirmaciones de pago obligatorias.</div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-custom w-100 mt-3">
+                    <i class="fas fa-save me-2"></i> Guardar Preferencias
+                </button>
+            </form>
+
+            <div id="alertMessage" class="mt-4 d-none"></div>
+        </div>
+    </div>
+</div>
+
+<footer class="py-5 border-top mt-auto">
+  <div class="container text-center">
+    <div class="mb-3">
+        <a href="#" class="text-decoration-none mx-2 fw-bold"><i class="fab fa-facebook"></i> Facebook</a>
+        <a href="#" class="text-decoration-none mx-2 fw-bold"><i class="fab fa-instagram"></i> Instagram</a>
+        <a href="#" class="text-decoration-none mx-2 fw-bold"><i class="fab fa-twitter"></i> X/Twitter</a>
+    </div>
+    <p class="small mb-0">Libre & Rico © 2025 | Contacto: libre_y_rico@gmail.com</p>
+  </div>
+</footer>
+
+<script>
+    function toggleTheme() {
+        document.body.classList.toggle('dark-mode');
+    }
+    document.getElementById('desactivarTodo').addEventListener('change', function() {
+        const isChecked = this.checked;
+        const controls = document.querySelectorAll('.form-check-input:not(#desactivarTodo)');
+        
+        controls.forEach(control => {
+            control.disabled = isChecked;
+            if (isChecked) {
+            }
+        });
+    });
+
+    document.getElementById('notificationForm').addEventListener('submit', function(event) {
+        event.preventDefault(); 
+        
+        const desactivarTodo = document.getElementById('desactivarTodo').checked;
+        const alertDiv = document.getElementById('alertMessage');
+        let message = '';
+        const btn = this.querySelector('button[type="submit"]');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Guardando...';
+        btn.disabled = true;
+
+        setTimeout(() => {
+            if (desactivarTodo) {
+                message = '<div class="alert alert-secondary border-0"><i class="fas fa-check-circle me-2"></i> Preferencias actualizadas: <strong>Todas las notificaciones desactivadas.</strong></div>';
+            } else {
+                message = '<div class="alert alert-success border-0" style="background-color: rgba(25, 135, 84, 0.1); color: #0f5132;"><i class="fas fa-check-circle me-2"></i> <strong>¡Listo!</strong> Tus preferencias han sido guardadas correctamente.</div>';
+            }
+            
+            alertDiv.classList.remove('d-none');
+            alertDiv.innerHTML = message;
+            
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }, 800);
+    });
+</script>
+
+</body>
+</html>
